@@ -197,3 +197,14 @@ Uses JavaScript polling (every 3 seconds for orders + notifications, every 1 sec
 - Admin role enforcement (waiter vs manager)
 - File upload type validation (images only)
 - Change default passwords before production use
+
+
+##Images
+*Table:
+<img width="1898" height="899" alt="image" src="https://github.com/user-attachments/assets/6e0203b4-1a1c-4b4e-84c9-9379db7b4849" />
+
+*Waiter:
+<img width="1903" height="889" alt="image" src="https://github.com/user-attachments/assets/593c4f24-1845-40e0-9000-bb11b5706295" />
+
+*Manager:
+<img width="1919" height="894" alt="image" src="https://github.com/user-attachments/assets/8ffad5ba-b7df-48f4-a19d-69cf01334750" />
