@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Smart Table – Staff Login</title>
+    <link rel="stylesheet" href="../app-ui.css" />
+    <script src="../theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* Light theme (default) */
+        --bg: #f8f7f4;
+        --surface: #ffffff;
+        --gold: #d4a574;
+        --gold-light: #e8c9a0;
+        --cream: #2d2520;
+        --muted: #666;
+        --border: #e0d9d0;
+        --error: #c85c5c;
+        --accent: #d4a574;
+      }
+
+      /* Dark theme */
+      html.dark-theme {
+        --bg: #0a0a0f;
+        --surface: #13131a;
+        --gold: #c9a84c;
+        --gold-light: #e8c96d;
+        --cream: #f5efe6;
+        --muted: #666;
+        --border: #222230;
+        --error: #e05c5c;
+        --accent: #3d3d6b;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--cream);
+        font-family: "DM Sans", sans-serif;
+        transition:
+          background-color 0.3s,
+          color 0.3s;
+      }
+      .bg {
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 20% 50%,
+            rgba(212, 165, 116, 0.15) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 50%,
+            rgba(212, 165, 116, 0.05) 0%,
+            transparent 60%
+          );
+        pointer-events: none;
+      }
+      html.dark-theme .bg {
+        background:
+          radial-gradient(
+            ellipse at 20% 50%,
+            rgba(61, 61, 107, 0.3) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 50%,
+            rgba(201, 168, 76, 0.07) 0%,
+            transparent 60%
+          );
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: clamp(28px, 6vw, 48px) clamp(20px, 5vw, 40px);
+        width: min(400px, 100%);
+        max-width: 100%;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.1);
+        animation: fadeUp 0.5s ease forwards;
+        transition: box-shadow 0.3s;
+      }
+      html.dark-theme .card {
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .shield {
+        text-align: center;
+        font-size: 44px;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 24px;
+        text-align: center;
+        color: var(--gold);
+        margin-bottom: 4px;
+      }
+      .sub {
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 32px;
+      }
+      .divider {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent),
+          transparent
+        );
+        margin-bottom: 28px;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        margin-bottom: 7px;
+      }
+      .input-group {
+        margin-bottom: 18px;
+      }
+      input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 16px;
+        color: var(--cream);
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      input:focus {
+        border-color: var(--gold);
+        background: rgba(201, 168, 76, 0.05);
+      }
+      .error {
+        background: rgba(224, 92, 92, 0.1);
+        border: 1px solid rgba(224, 92, 92, 0.3);
+        color: #f09090;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 13px;
+        margin-bottom: 16px;
+        display: none;
+      }
+      .btn {
+        width: 100%;
+        padding: 14px;
+        background: var(--gold);
+        color: #0a0a0f;
+        border: none;
+        border-radius: 10px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        letter-spacing: 0.04em;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+      }
+      .btn:hover {
+        background: var(--gold-light);
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .back {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .back a {
+        color: var(--gold);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body class="login-page">
+    <div class="bg"></div>
+    <button
+      type="button"
+      class="theme-toggle theme-toggle--fixed"
+      onclick="toggleTheme()"
+      title="Toggle theme"
+      aria-label="Toggle theme"
+    >
+      🌙
+    </button>
+    <div class="login-page__center">
+    <div class="card">
+      <div class="shield">🛡️</div>
+      <h1>Staff Access</h1>
+      <p class="sub">Waiter / Manager Dashboard</p>
+      <div class="divider"></div>
+
+      <div class="error" id="err"></div>
+
+      <div class="input-group">
+        <label>Username</label>
+        <input
+          type="text"
+          id="username"
+          placeholder="waiter"
+          autocomplete="off"
+        />
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="••••••••" />
+      </div>
+      <button class="btn" onclick="doLogin()">Sign In</button>
+      <div class="back"><a href="../index.html">← Back to Table Login</a></div>
+    </div>
+    </div>
+
+    <script>
+      async function doLogin() {
+        const u = document.getElementById("username").value.trim();
+        const p = document.getElementById("password").value.trim();
+        const err = document.getElementById("err");
+        err.style.display = "none";
+        if (!u || !p) {
+          err.textContent = "Please fill all fields";
+          err.style.display = "block";
+          return;
+        }
+
+        const fd = new FormData();
+        fd.append("action", "admin_login");
+        fd.append("username", u);
+        fd.append("password", p);
+
+        const res = await fetch("../api/api.php", { method: "POST", body: fd });
+        const data = await res.json();
+        if (data.ok) {
+          window.location.href = "dashboard.html";
+        } else {
+          err.textContent = data.msg || "Invalid credentials";
+          err.style.display = "block";
+        }
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") doLogin();
+      });
+    </script>
+  </body>
+</html>

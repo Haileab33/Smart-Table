@@ -1,0 +1,261 @@
+/* Shared UI: theme toggle, responsive layout, safe areas */
+
+/* Login pages — scroll when zoomed; center when content fits */
+.login-page {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: max(24px, env(safe-area-inset-top, 0px))
+    max(16px, env(safe-area-inset-right, 0px))
+    max(24px, env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+}
+
+.login-page__center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100dvh - 48px);
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Theme toggle — fixed (login / welcome pages) */
+.theme-toggle {
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e0d9d0);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  padding: 0;
+  color: inherit;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+  z-index: 100;
+}
+
+.theme-toggle:hover {
+  background: rgba(212, 165, 116, 0.15);
+  border-color: var(--gold, #d4a574);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--gold, #d4a574);
+  outline-offset: 2px;
+}
+
+.theme-toggle--fixed {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Theme toggle — inline toolbar (table / admin topbar) */
+.theme-toggle--toolbar {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  font-size: 16px;
+  background: transparent;
+  color: var(--cream, inherit);
+}
+
+/* Admin dashboard — mobile layout */
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+}
+
+.admin-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 90;
+}
+
+.admin-sidebar-backdrop.open {
+  display: block;
+}
+
+.admin-menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--cream);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 20px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-menu-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.report-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 900px) {
+  .admin-menu-btn {
+    display: flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 95;
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .topbar {
+    padding: 12px 16px !important;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .topbar-right {
+    flex-shrink: 0;
+  }
+
+  .topbar h1 {
+    font-size: 17px !important;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .page {
+    padding: 16px !important;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .report-table {
+    min-width: 640px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .theme-toggle--fixed {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    font-size: 18px;
+  }
+}
+
+/* Table page — small screens */
+@media (max-width: 600px) {
+  .topbar {
+    padding: 10px 12px !important;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topbar-logo {
+    font-size: 15px !important;
+  }
+
+  .table-badge {
+    font-size: 11px !important;
+    padding: 3px 8px !important;
+  }
+
+  .menu-panel {
+    padding: 16px 12px !important;
+  }
+
+  .cat-tabs {
+    flex-wrap: wrap;
+  }
+
+  .cat-tab {
+    flex: 1 1 30%;
+    min-width: 0;
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .notif-popup {
+    left: 12px !important;
+    right: 12px !important;
+    max-width: none !important;
+  }
+
+  .cart-fab {
+    bottom: max(16px, env(safe-area-inset-bottom, 0px)) !important;
+    right: max(16px, env(safe-area-inset-right, 0px)) !important;
+  }
+}
+
+/* Welcome page — table quick-pick grid */
+@media (max-width: 380px) {
+  .table-buttons {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}

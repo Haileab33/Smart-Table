@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Test Session Persistence</title>
+    <style>
+      body {
+        font-family: monospace;
+        margin: 20px;
+        background: #f5f5f5;
+      }
+      .box {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        background: white;
+      }
+      button {
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        margin: 5px 0;
+      }
+      .response {
+        margin-top: 10px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        background: #f0f0f0;
+        font-size: 12px;
+      }
+      pre {
+        overflow-x: auto;
+        margin: 0;
+      }
+      .step {
+        margin-bottom: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h2>🔐 Test Session Persistence</h2>
+      <p>This tests if the session persists across multiple API calls</p>
+    </div>
+
+    <div class="step">
+      <h3>Step 1: Check Session BEFORE Login</h3>
+      <button onclick="testCheckBefore()">Check Session</button>
+      <div id="result1" class="response" style="display: none">
+        <pre id="result1Text"></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>Step 2: Login</h3>
+      <button onclick="testLogin()">Login as table01</button>
+      <div id="result2" class="response" style="display: none">
+        <pre id="result2Text"></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>Step 3: Check Session AFTER Login</h3>
+      <button onclick="testCheckAfter()">Check Session</button>
+      <div id="result3" class="response" style="display: none">
+        <pre id="result3Text"></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>Cookies in Browser:</h3>
+      <button onclick="showCookies()">Show Cookies</button>
+      <div id="resultCookies" class="response" style="display: none">
+        <pre id="cookiesText"></pre>
+      </div>
+    </div>
+
+    <script>
+      async function testCheckBefore() {
+        const data = await callAPI("check_session");
+        document.getElementById("result1Text").textContent = JSON.stringify(
+          data,
+          null,
+          2,
+        );
+        document.getElementById("result1").style.display = "block";
+      }
+
+      async function testLogin() {
+        const fd = new FormData();
+        fd.append("action", "table_login");
+        fd.append("username", "table01");
+        fd.append("password", "table01");
+
+        const r = await fetch("api/api.php", { method: "POST", body: fd });
+        const data = await r.json();
+
+        document.getElementById("result2Text").textContent = JSON.stringify(
+          data,
+          null,
+          2,
+        );
+        document.getElementById("result2").style.display = "block";
+      }
+
+      async function testCheckAfter() {
+        const data = await callAPI("check_session");
+        document.getElementById("result3Text").textContent = JSON.stringify(
+          data,
+          null,
+          2,
+        );
+        document.getElementById("result3").style.display = "block";
+      }
+
+      function showCookies() {
+        const cookies = document.cookie || "(no cookies)";
+        document.getElementById("cookiesText").textContent = cookies;
+        document.getElementById("resultCookies").style.display = "block";
+      }
+
+      async function callAPI(action, data = {}) {
+        const fd = new FormData();
+        fd.append("action", action);
+        for (const [k, v] of Object.entries(data)) fd.append(k, v);
+        const r = await fetch("api/api.php", { method: "POST", body: fd });
+        return r.json();
+      }
+
+      // Show cookies on load
+      window.addEventListener("load", () => {
+        console.log("Cookies on load:", document.cookie);
+      });
+    </script>
+  </body>
+</html>

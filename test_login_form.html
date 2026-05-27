@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Test Login</title>
+    <style>
+      body {
+        font-family: monospace;
+        margin: 20px;
+      }
+      .box {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        background: #f9f9f9;
+      }
+      input {
+        padding: 8px;
+        margin: 5px 0;
+        display: block;
+        width: 200px;
+      }
+      button {
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      .response {
+        margin-top: 20px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        background: #f0f0f0;
+      }
+      pre {
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h2>Test Login Form</h2>
+      <input type="text" id="username" placeholder="Username" value="table01" />
+      <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        value="table01"
+      />
+      <button onclick="testLogin()">Test Login</button>
+    </div>
+
+    <div class="box">
+      <h3>Response:</h3>
+      <div id="response" class="response" style="display: none">
+        <pre id="responseText"></pre>
+      </div>
+    </div>
+
+    <script>
+      async function testLogin() {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        const fd = new FormData();
+        fd.append("action", "table_login");
+        fd.append("username", username);
+        fd.append("password", password);
+
+        try {
+          const res = await fetch("api/api.php", { method: "POST", body: fd });
+          const text = await res.text();
+
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch (e) {
+            data = text;
+          }
+
+          console.log("Status:", res.status);
+          console.log("Response:", data);
+
+          document.getElementById("responseText").textContent =
+            "Status: " + res.status + "\n\n" + JSON.stringify(data, null, 2);
+          document.getElementById("response").style.display = "block";
+        } catch (err) {
+          console.error("Error:", err);
+          document.getElementById("responseText").textContent =
+            "Error: " + err.message;
+          document.getElementById("response").style.display = "block";
+        }
+      }
+    </script>
+  </body>
+</html>
